@@ -765,49 +765,29 @@ body.archive-page .hero .catch a {
     gap: 64px 40px;
   }
 
-  .home-page .hero_top nav.hero-nav{
-    top: 14px;
-    left: 16px;
-    right: 16px;
+  .home-page .hero_top nav.hero-nav,
+  body:not(.home-page) .site-top-nav{
+    width: auto;
+    margin: 14px 16px 18px;
     align-items: flex-start;
     gap: 12px;
     flex-wrap: wrap;
   }
 
-  .home-page .hero_top .hero-nav > .hero-nav-links{
+  .home-page .hero_top .hero-nav > .hero-nav-links,
+  body:not(.home-page) .site-top-nav .hero-nav-links{
     order: 3;
     width: 100%;
-    justify-content: flex-start;
+    flex: 0 0 100%;
+    min-width: 100%;
+    justify-content: center;
     gap: 14px;
     margin-top: 4px;
   }
 
   .home-page .hero_top .hero-nav > .hero-nav-links a,
-  .home-page .hero_top .hero-nav > .hero-nav-lang a{
-    font-size: 12px;
-    letter-spacing: .12em;
-  }
-
-  body:not(.home-page) .site-top-nav{
-    margin: 14px auto 18px;
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  body:not(.home-page) .site-top-nav .hero-nav-links{
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    gap: 14px;
-    margin-top: 4px;
-  }
-
-  body:not(.home-page) .site-top-nav .hero-nav-links a{
-    font-size: 12px;
-    letter-spacing: .12em;
-  }
-
+  .home-page .hero_top .hero-nav > .hero-nav-lang a,
+  body:not(.home-page) .site-top-nav .hero-nav-links a,
   body:not(.home-page) .site-top-nav .hero-nav-lang a{
     font-size: 12px;
     letter-spacing: .12em;
@@ -874,9 +854,6 @@ body.archive-page .hero .catch a {
     top: 12px;
     left: 14px;
     right: 14px;
-    align-items: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
   }
 
   body.home-page .hero-logo{
@@ -884,22 +861,10 @@ body.archive-page .hero .catch a {
     letter-spacing: .16em;
   }
 
-  body.home-page .hero-nav > .hero-nav-links{
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    gap: 15px;
-    margin-top: 6px;
-  }
-
-  body.home-page .hero-nav > .hero-nav-links a,
-  body.home-page .hero-nav > .hero-nav-lang a{
-    font-size: 12px;
-    letter-spacing: .12em;
-  }
-
+  body.home-page nav.hero-nav,
   :where(body:not(.home-page)) .site-top-nav{
-    margin: 14px auto 16px;
+    width: auto;
+    margin: 12px 14px 16px;
     align-items: flex-start;
     gap: 10px;
     flex-wrap: wrap;
@@ -910,19 +875,20 @@ body.archive-page .hero .catch a {
     letter-spacing: .16em;
   }
 
+  body.home-page .hero-nav > .hero-nav-links,
   :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-links){
     order: 3;
     width: 100%;
-    justify-content: flex-start;
+    flex: 0 0 100%;
+    min-width: 100%;
+    justify-content: center;
     gap: 15px;
     margin-top: 6px;
   }
 
-  :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-links) a{
-    font-size: 12px;
-    letter-spacing: .12em;
-  }
-
+  body.home-page .hero-nav > .hero-nav-links a,
+  body.home-page .hero-nav > .hero-nav-lang a,
+  :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-links) a,
   :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-lang) a{
     font-size: 12px;
     letter-spacing: .12em;
@@ -1010,6 +976,16 @@ border-color:#111;
   opacity: 0.6;
   letter-spacing: 0.08em;
 }
+
+.about-page p:last-child a {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.about-page p:last-child a:hover {
+  opacity: 0.8;
+}
+
 .about-page .sub {
   font-size: 0.85em;
   display: inline-block;
