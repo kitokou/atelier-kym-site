@@ -1,0 +1,56 @@
+atelier-kym-site/
+  index.html
+
+  about/
+    index.html
+  archive/
+    index.html
+  series/
+    index.html
+    mochite/
+      index.html
+  contact/
+    index.html
+
+  en/
+    index.html
+    about/
+      index.html
+    archive/
+      index.html
+    series/
+      index.html
+      mochite/
+        index.html
+    contact/
+      index.html
+
+  assets/
+    css/
+      tokens.css
+      base.css
+      components.css
+      pages.css
+      main.css            # 既存CSSを当面まとめるならこれ1枚でもOK
+    js/
+      main.js             # 任意
+    images/
+      ogp/
+        ogp.jpg
+        mochite.jpg
+      hero/
+        home.jpg
+        about.jpg
+      works/
+        2026-xxxx.jpg
+    icons/
+      favicon.ico
+      icon-16.png
+      icon-32.png
+      apple-touch-icon.png
+
+  robots.txt
+  sitemap.xml
+  site.webmanifest
+  404.html               # 任意（SWAで有効）
+  README.md

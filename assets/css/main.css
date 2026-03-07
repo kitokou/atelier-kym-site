@@ -45,6 +45,15 @@
   --frame-w: clamp(320px, 44vw, 520px); 
 }
 
+/* Dark theme overrides */
+:root[data-theme="dark"] {
+  --bg: #1f1f1f;
+  --paper: #2a2a2a;
+  --ink: #ffffff;
+  --muted: #cccccc;
+  --line: rgba(255,255,255,.1);
+}
+
 /* =========================
    1) Reset / Base
    ========================= */
@@ -130,7 +139,7 @@ h2{
   grid-template-columns: var(--hero-cols);
   gap: var(--hero-gap);
   align-items: end;
-  margin: var(--s2) 0 var(--s3);
+  margin: var(--s2) 0 var(--s2);
   height: 100vh;
   background-size: cover;
   background-position: center 62%;
@@ -148,6 +157,7 @@ h2{
 }
 .hero_top {
   height: 100vh;
+  min-height: 100vh;
   align-items: center;
   background-image: url("../images/hero.jpeg");
   background-size: cover;
@@ -160,7 +170,8 @@ h2{
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.28);
+  background: rgba(0,0,0,.32);
+  pointer-events: none;
 }
 
 .hero_top-text {
@@ -170,8 +181,9 @@ h2{
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 24px;
   z-index: 2;
-  color: #f5f5f5;
+  color: #fff;
   text-align: center;
 }
 
@@ -204,7 +216,13 @@ h2{
   object-position: center;
 }
 
-.hero .copy{ padding: 6px 2px 8px;
+.hero .copy{
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius, 24px);
+  padding: var(--s3, 24px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+  backdrop-filter: blur(2px);
 }
 
 /* Philosophy */
@@ -212,6 +230,14 @@ h2{
   background: #f4f4f4;
   color: #111;
   text-align: center;
+}
+.kintugi-page .kintugi-coming-soon-header {
+  text-align: center;
+  padding: 16vh 20px 8vh;
+}
+
+.kintugi-page .kintugi-back-home {
+  margin-top: 28px;
 }
 
 .philosophy h2 {
@@ -251,6 +277,13 @@ h2{
   background: transparent;
   color: #111;
 }
+
+/* CSP-safe white button variant for the Contact page TOP link */
+.btn.top-white {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+}
 .catch{
   margin: 0 0 14px;
   font-size: 20px;
@@ -279,7 +312,7 @@ h2{
 /* =========================
    5) Sections / Gallery Blocks
    ========================= */
-section{ margin: var(--s4) 0; }
+section{ margin: var(--s4) 0; padding: clamp(84px, 9vw, 120px) 0; }
 
 .block{
   display: grid;
@@ -299,12 +332,12 @@ section{ margin: var(--s4) 0; }
 
 .card img{ width: 100%; height: auto; }
 
-.works, .contact {
+.works, .Series, .contact {
   background: #fff;
   color: #111;
 }
 
-.works h2, .contact h2 {
+.works h2, .Series h2, .contact h2 {
   font-size: 1.1rem;
   letter-spacing: 0.35em;
   margin-bottom: 20px;
@@ -412,7 +445,7 @@ footer{
    8) Responsive (Mobile / iPad / PC)
    ========================= */
 @media (max-width: 860px){
-  .hero{
+  :where(body) .hero{
     grid-template-columns: 1fr;
     align-items: start;
   }
@@ -425,7 +458,7 @@ footer{
 
 @media (min-width: 861px) and (max-width: 1180px){
   .wrap{ padding-left: var(--s2); padding-right: var(--s2); }
-  .hero{ align-items: center; }
+  :where(body) .hero{ align-items: center; }
   .meta span{ white-space: normal; }
 }
 
@@ -443,86 +476,6 @@ footer{
   padding: 0 12px;
 }
 
-.before-box{
-  border-radius: 18px;
-  background: rgba(255,255,255,.55);
-  padding: 12px 18px;
-}
-
-.before-box > summary{
-  cursor: pointer;
-  list-style: none;
-  font-size: 14px;
-  letter-spacing: .04em;
-  opacity: .85;
-}
-.before-box > summary::-webkit-details-marker{ display:none; }
-
-.before-inner img{
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  display:block;
-  margin-top: 12px;
-}
-
-.before-note{
-  margin: 10px 0 0;
-  font-size: 13px;
-  line-height: 1.7;
-  opacity: .75;
-}
-
-/* .before-section{
-  margin-top: var(--s4);
-  padding-top: var(--s3);
-  border-top: 1px solid var(--line);
-}
-
-.before-box{
-  max-width: 720px;
-}
-
-.before-box summary{
-  cursor: pointer;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 13px;
-  letter-spacing: .12em;
-  color: var(--muted);
-  list-style: none;
-}
-
-.before-box summary::-webkit-details-marker{
-  display: none;
-}
-
-.before-box summary::after{
-  content: " +";
-  font-size: 13px;
-}
-
-.before-box[open] summary::after{
-  content: " -";
-}
-
-.before-inner{
-  margin-top: var(--s2);
-  animation: fadeIn .5s ease;
-}
-
-.before-inner img{
-  width: 100%;
-  border-radius: var(--radius);
-}
-
-.before-note{
-  margin-top: var(--s1);
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-*/
-
 
 @keyframes fadeIn{
   from{opacity:0; transform:translateY(6px);}
@@ -534,18 +487,16 @@ footer{
    （bodyの縦グラデーションの影響を受けないように、copy側に面を持たせる）
    ========================================================= */
 
-.hero .copy{
-  background: rgba(255,255,255,.70);
-  border: 1px solid rgba(0,0,0,.06);
-  border-radius: var(--radius, 24px);
-  padding: var(--s3, 24px);
-  box-shadow: 0 10px 28px rgba(0,0,0,.06);
-  backdrop-filter: blur(2px);
-}
-
 /* テキストの読みやすさ微調整（必要なら） */
 .hero .lead{ color: rgba(0,0,0,.62); }
 .hero .meta{ color: rgba(0,0,0,.55); }
+
+/* Archive page: align catch/lead text color with meta */
+body.archive-page .hero .catch,
+body.archive-page .hero .lead,
+body.archive-page .hero .catch a {
+  color: rgba(0,0,0,.55);
+}
 
 
 /* =========================================================
@@ -603,23 +554,12 @@ footer{
    ========================================================= */
 
 /* 1) Base: images & text safety */
-img{
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
 .inner{
   width: min(1000px, 92vw);
   margin: 0 auto;
 }
 
 /* 2) Hero top (cover + overlay + text) */
-.hero_top{
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-}
 
 /* hero_top の中で <img> を使っている場合の “背景化” */
 .hero_top > img{
@@ -630,36 +570,19 @@ img{
 }
 
 /* オーバーレイ */
-.hero_top::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background: rgba(0,0,0,.32);
-  pointer-events:none;
-}
 
 /* 文字レイヤー */
-.hero_top-text{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding: 24px;
-  color:#fff;
-  z-index:2;
-}
 
 .hero_top-text h1{
-  letter-spacing: .28em;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  letter-spacing: clamp(.22em, .5vw, .28em);
   font-weight: 300;
   margin: 0;
 }
 
 .hero_top-text p{
-  margin-top: 18px;
+  font-size: clamp(0.92rem, 1.4vw, 0.95rem);
+  margin-top: clamp(14px, 2vw, 18px);
   opacity: .85;
 }
 
@@ -679,33 +602,138 @@ img{
 }
 .lang-switch a:hover{ opacity:1; }
 
-/* 3) Sections spacing */
-section{
-  padding: 120px 0;
+/* Index hero navigation */
+.hero-nav{
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  color: #fff;
 }
 
-.philosophy{
-  text-align: center;
+.hero-logo{
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .2em;
+  font-size: 14px;
+  white-space: nowrap;
 }
+
+.hero-nav-links{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(17px, 2.3vw, 32px);
+  row-gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-nav-links a{
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .16em;
+  opacity: .94;
+}
+
+.hero-nav-lang a{
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .14em;
+  opacity: .94;
+}
+
+.hero-nav-links a:hover,
+.hero-nav-lang a:hover{
+  opacity: 1;
+}
+
+.hero-nav-lang{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.hero-nav-lang a + a::before{
+  content: "/";
+  color: rgba(255,255,255,.72);
+  margin-right: 12px;
+}
+
+.hero-nav-lang a[aria-current="page"]{
+  opacity: 1;
+}
+
+/* Shared top nav for non-hero pages */
+.site-top-nav{
+  width: min(1100px, 92vw);
+  margin: 18px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  color: #1f1f1f;
+}
+
+.site-top-nav .hero-logo{
+  color: #1f1f1f;
+}
+
+.site-top-nav .hero-nav-links{
+  flex: 1;
+  min-width: 0;
+  gap: clamp(17px, 2.3vw, 32px);
+  row-gap: 8px;
+}
+
+.site-top-nav .hero-nav-links a{
+  color: #1f1f1f;
+  opacity: .95;
+}
+
+.site-top-nav .hero-nav-lang a{
+  color: #1f1f1f;
+  opacity: .95;
+}
+
+.site-top-nav .hero-nav-lang a + a::before{
+  color: rgba(20,20,20,.5);
+}
+
+@media (min-width: 900px){
+  .archive-page .site-top-nav{
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .archive-page .site-top-nav .hero-nav-links{
+    order: 0;
+    width: auto;
+    justify-content: center;
+    gap: clamp(14px, 1.7vw, 24px);
+    row-gap: 0;
+    flex-wrap: nowrap;
+  }
+
+  .archive-page .site-top-nav .hero-nav-links a,
+  .archive-page .site-top-nav .hero-nav-lang a{
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+}
+
+/* 3) Sections spacing */
 .philosophy h2,
 .works h2,
 .contact h2{
   letter-spacing: .28em;
-}
-
-/* Buttons */
-.cta{
-  display:flex;
-  gap: 14px;
-  justify-content:center;
-  flex-wrap:wrap;
-}
-.btn{
-  display:inline-block;
-  padding: 12px 18px;
-  border-radius: 999px;
-  text-decoration:none;
-  letter-spacing:.08em;
 }
 
 /* Archive cards (if you adopted archive layout) */
@@ -726,30 +754,63 @@ section{
    ========================================================= */
 @media (min-width: 601px) and (max-width: 1024px){
 
-  section{ padding: 110px 0; }
-
-  .hero_top-text h1{
-    font-size: clamp(2.0rem, 4.5vw, 3.0rem);
-  }
-  .hero_top-text p{
-    font-size: 0.95rem;
-  }
-
   /* innerを少し広めに */
-  .inner{
+  :where(body) .inner{
     width: min(980px, 90vw);
   }
 
   /* Archive grid: 2列を狙う */
-  .archive-inner{
+  .archive-page .archive-inner{
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 64px 40px;
   }
 
-  /* CTAボタンは2つ並びやすく */
-  .btn{
-    padding: 12px 18px;
-    font-size: 0.95rem;
+  .home-page .hero_top nav.hero-nav{
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .home-page .hero_top .hero-nav > .hero-nav-links{
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .home-page .hero_top .hero-nav > .hero-nav-links a,
+  .home-page .hero_top .hero-nav > .hero-nav-lang a{
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  body:not(.home-page) .site-top-nav{
+    margin: 14px auto 18px;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  body:not(.home-page) .site-top-nav .hero-nav-links{
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  body:not(.home-page) .site-top-nav .hero-nav-links a{
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  body:not(.home-page) .site-top-nav .hero-nav-lang a{
+    font-size: 12px;
+    letter-spacing: .12em;
   }
 }
 
@@ -759,44 +820,28 @@ section{
 @media (max-width: 600px){
 
   /* Hero */
-  .hero_top{
+  body.home-page .hero_top{
     min-height: 92vh; /* iPhoneのアドレスバー揺れ対策 */
   }
-  .hero_top-text{
+  body.home-page .hero_top-text{
     padding: 18px;
   }
-  .hero_top-text h1{
-    font-size: 1.9rem;
-    letter-spacing: .22em;
-  }
-  .hero_top-text p{
-    font-size: 0.92rem;
-    margin-top: 14px;
-  }
 
-  /* Sections */
-  section{
-    padding: 84px 0;
-  }
-
-  .philosophy h2,
-  .works h2,
-  .contact h2{
+  body :is(.philosophy h2, .works h2, .contact h2){
     font-size: 1.0rem;
     letter-spacing: .22em;
   }
 
-  .philosophy p,
-  .muted{
+  body :is(.philosophy p, .muted){
     font-size: 0.95rem;
     line-height: 2.0;
   }
 
   /* CTA: 縦積みでもきれいに */
-  .cta{
+  body .cta{
     gap: 12px;
   }
-  .btn{
+  .cta .btn{
     width: min(360px, 86vw);
     text-align: center;
     padding: 12px 16px;
@@ -804,7 +849,7 @@ section{
   }
 
   /* Archive grid: 1列 */
-  .archive-inner{
+  body.archive-page .archive-inner{
     grid-template-columns: 1fr;
     gap: 44px;
   }
@@ -817,12 +862,70 @@ section{
   }
 
   /* 言語スイッチは押しやすく */
-  .lang-switch{
+  body.home-page .lang-switch{
     top: 14px;
     right: 14px;
   }
-  .lang-switch a{
+  body.home-page .lang-switch a{
     font-size: 12px;
+  }
+
+  body.home-page nav.hero-nav{
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  body.home-page .hero-logo{
+    font-size: 12px;
+    letter-spacing: .16em;
+  }
+
+  body.home-page .hero-nav > .hero-nav-links{
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 6px;
+  }
+
+  body.home-page .hero-nav > .hero-nav-links a,
+  body.home-page .hero-nav > .hero-nav-lang a{
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  :where(body:not(.home-page)) .site-top-nav{
+    margin: 14px auto 16px;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  :where(body:not(.home-page)) .site-top-nav .hero-logo{
+    font-size: 12px;
+    letter-spacing: .16em;
+  }
+
+  :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-links){
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 6px;
+  }
+
+  :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-links) a{
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  :where(body:not(.home-page)) .site-top-nav :is(.hero-nav-lang) a{
+    font-size: 12px;
+    letter-spacing: .12em;
   }
 }
 
@@ -850,21 +953,8 @@ section{
   line-height: 1.9;
   font-size: 0.95rem;
 }
-@charset "utf-8";
-/* CSS Document */ :root {
-  --ink: #1a1a1a;
-  --muted: #231F20; /* 蝋色 */
-  --line: rgba(0, 0, 0, .10);
-}
-* {
-  box-sizing: border-box
-}
-body {
-  margin: 0;
-  font-family: ui-serif, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  color: var(--ink);
-  background: linear-gradient(180deg, var(--bg), #ffffff 60%);/* dark background */
-  body.dark .lang-switch .lang{
+/* dark background */
+body.dark .lang-switch .lang{
   color:#fff;
   border:1px solid rgba(255,255,255,0.6);
   background:rgba(0,0,0,0.25);
@@ -874,36 +964,6 @@ body.dark .lang-switch .lang:hover{
 background:#fff;
 color:#000;
 border-color:#fff;
-}
-}
-a {
-  color: inherit
-}
-.wrap {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 15px 18px 30px;
-}
-header {
-  padding: 18px 0 12px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
-}
-.brand {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  letter-spacing: .08em;
-  font-size: 12px;
-  color: var(--muted);
-}
-h1 {
-  margin: 10px 0 6px;
-  font-size: 34px;
-  line-height: 1.15;
-}
-.sub {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px
 }
 
 .about-page {
@@ -950,434 +1010,99 @@ border-color:#111;
   opacity: 0.6;
   letter-spacing: 0.08em;
 }
-.sub {
+.about-page .sub {
   font-size: 0.85em;
   display: inline-block;
   margin-top: 10px;
 }
-.hero_top {
-  height: 100vh;
-  position: relative;
-  background-image: url("../images/kintsugi-teacup-after-atelier-kym.jpg");
-  background-size: cover;
-  background-position: center 60%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #fff;
-}
-.hero_top::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.28);
-}
-.hero_top-text {
-  position: relative;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-  color: #f5f5f5;
-  text-align: center;
-}
-.hero_top h1 {
-  font-size: 3rem;
-  letter-spacing: 0.3em;
-  font-weight: 300;
-  opacity: 0.9;
-}
-.hero_top p {
-  margin-top: 2rem;
- font-size: 0.9rem;
-  opacity: 0.7;
-}
-	.lang-switch {
-	  position: absolute;
-	  top: 30px;
-	  right: 40px;
-	  z-index: 3;
-	}
-	.lang-switch a {
-	  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  opacity: 0.8;
-}
-.lang-switch a:hover {
-  opacity: 1;
-}			
-.alang-switch {
-  position: absolute;
-  top: 30px;
-  right: 40px;
-  z-index: 3;
-}
-.alang-switch a {
-  color:#1111117;
-  text-decoration: none;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  opacity: 0.8;
-}
-.alang-switch a:hover {
-  opacity: 1;
-}
-.philosophy {
-  background: #f4f4f4;
-  color: #111;
-  padding: 180px 20px;
-  text-align: center;
-}
-.philosophy h2 {
-  font-size: 1.2rem;
-  letter-spacing: 0.3em;
-  margin-bottom: 40px;
-}
-.philosophy p {
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 2;
-  font-size: 1rem;
-}
-/* 背景画像が下まで出てしまう場合の保険 */
-.hero_top-bg, .hero_top::before {
-  background-position: center 62%;
-}
-/* Hero */
-.hero {
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: 22px;
-  align-items: end;
-  margin: 26px 0 36px;
-}
-.hero figure {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .06);
-}
-.hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.hero .copy {
-  padding: 6px 2px 8px;
-}
-.catch {
-  margin: 0 0 14px;
-  font-size: 20px;
-  letter-spacing: .02em;
-}
-.lead {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.8;
-}
-.meta {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.meta span {
-  white-space: nowrap
-}
-/* 共通レイアウト */
-.inner {
-  width: min(1000px, 92vw);
-  margin: 0 auto;
-}
-/* Sections */
-section {
-  margin: 46px 0;
-}
-h2 {
-  font-size: 18px;
-  margin: 0 0 14px;
-  letter-spacing: .04em;
-}
-.note {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.85;
-}
-/* Philosophy */
-.philosophy {
-  background: #f4f4f4;
-  color: #111;
-  text-align: center;
-}
-.philosophy h2 {
-  font-size: 1.1rem;
-  letter-spacing: 0.35em;
-  margin-bottom: 36px;
-  text-transform: uppercase;
-}
-.philosophy p {
-  max-width: 720px;
-  margin: 0 auto;
-  line-height: 2.1;
-  font-size: 1rem;
-}
-.cta {
-  margin-top: 48px;
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.btn {
-  display: inline-block;
-  padding: 12px 18px;
-  border-radius: 999px;
-  text-decoration: none;
-  border: 1px solid #111;
-  color: #fff;
-  background: #111;
-  letter-spacing: 0.08em;
-  font-size: 0.95rem;
-}
-.btn.ghost {
-  background: transparent;
-  color: #111;
-}
-/* 下のセクション（仮） */
-.works, .Series, .contact {
-  background: #fff;
-  color: #111;
-}
-.works h2, .Series h2, .contact h2 {
-  font-size: 1.1rem;
-  letter-spacing: 0.35em;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-/* Gallery blocks: not a tile grid */
-.block {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  align-items: start;
-}
-.block.one {
-  grid-template-columns: 1fr;
-}
-.card {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-/* =========================================================
-   Responsive add-on (Mobile + iPad)
-   末尾に追記してください
-   ========================================================= */
-/* 1) Base: images & text safety */
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-.inner {
-  width: min(1000px, 92vw);
-  margin: 0 auto;
-}
-/* 2) Hero top (cover + overlay + text) */
-.hero_top {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-}
-/* hero_top の中で <img> を使っている場合の “背景化” */
-.hero_top > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-}
-/* オーバーレイ（文字が読みやすいように） */
-.hero_top::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, .32);
-  pointer-events: none;
-}
-/* 文字レイヤー */
-.hero_top-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 24px;
-  color: #fff;
-  z-index: 2;
-}
-.hero_top-text h1 {
-  letter-spacing: .28em;
-  font-weight: 300;
-  margin: 0;
-}
-.hero_top-text p {
-  margin-top: 18px;
-  opacity: .85;
-}
-/* 言語スイッチ */
-/*.lang-switch {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 3;
-}*/
-.lang-switch a {
-  text-decoration: none;
-  color: #fff;
-  letter-spacing: .18em;
-  font-size: 12px;
-  opacity: .85;
-}
-.lang-switch a:hover {
-  opacity: 1;
-}
-/* 3) Sections spacing */
-section {
-  padding: 72px 0;
-}
-.philosophy {
-  text-align: center;
-}
-.philosophy h2, .works h2, .contact h2 {
-  letter-spacing: .28em;
-}
-/* Buttons */
-.cta {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.btn {
-  display: inline-block;
-  padding: 12px 18px;
-  border-radius: 999px;
-  text-decoration: none;
-  letter-spacing: .08em;
-}
-/* Archive cards (if you adopted archive layout) */
-.archive-inner {
-  width: min(1100px, 92vw);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 80px 60px;
-}
-.archive-image {
-  border-radius: 20px;
-  overflow: hidden;
-}
-/* =========================================================
-   iPad / Tablet (601px - 1024px)
-   ========================================================= */
-@media (min-width: 601px) and (max-width: 1024px) {
-  section {
-    padding: 110px 0;
-  }
-  .hero_top-text h1 {
-    font-size: clamp(2.0rem, 4.5vw, 3.0rem);
-  }
-  .hero_top-text p {
-    font-size: 0.95rem;
-  }
-  /* innerを少し広めに */
-  .inner {
-    width: min(980px, 90vw);
-  }
-  /* Archive grid: 2列を狙う */
-  .archive-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px 40px;
-  }
-  /* CTAボタンは2つ並びやすく */
-  .btn {
-    padding: 12px 18px;
-    font-size: 0.95rem;
-  }
-}
-/* =========================================================
-   Mobile (<= 600px)
-   ========================================================= */
-@media (max-width: 600px) {
-  /* Hero */
-  .hero_top {
-    min-height: 92vh; /* iPhoneのアドレスバー揺れ対策 */
-  }
-  .hero_top-text {
-    padding: 18px;
-  }
-  .hero_top-text h1 {
-    font-size: 1.9rem;
-    letter-spacing: .22em;
-  }
-  .hero_top-text p {
-    font-size: 0.92rem;
-    margin-top: 14px;
-  }
-  /* Sections */
-  section {
-    padding: 84px 0;
-  }
-  .philosophy h2, .works h2, .contact h2 {
-    font-size: 1.0rem;
-    letter-spacing: .22em;
-  }
-  .philosophy p, .muted {
-    font-size: 0.95rem;
-    line-height: 2.0;
-  }
-  /* CTA: 縦積みでもきれいに */
-  .cta {
-    gap: 12px;
-  }
-  .btn {
-    width: min(360px, 86vw);
-    text-align: center;
-    padding: 12px 16px;
-    font-size: 0.95rem;
-  }
-  /* Archive grid: 1列 */
-  .archive-inner {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-  .archive-meta h3 {
-    font-size: 0.95rem;
-    letter-spacing: .18em;
-  }
-  .archive-meta p {
-    font-size: 0.85rem;
-  }
-  
+/* English series/mochite: tighten rhythm while keeping an elegant tone */
+body.mochite-page .hero {
+  gap: 18px;
+  margin: 20px 0 24px;
 }
 
+body.mochite-page .hero .copy {
+  padding: 6px 14px 8px;
+}
+
+body.mochite-page .hero .lead {
+  margin: 0 0 14px;
+  line-height: 1.72;
+}
+
+body.mochite-page .meta {
+  gap: 10px;
+  padding-top: 12px;
+}
+
+body.mochite-page .before-section {
+  margin: 8px auto 40px;
+}
+
+@media (max-width: 860px) {
+  body.mochite-page :where(.hero) {
+    margin: 16px 0 20px;
+  }
+
+  body.mochite-page :where(.before-section) {
+    margin: 6px auto 30px;
+  }
+}
+
+/* Contact page: keep TOP button as white ghost style */
+.contact-page .wrap > header {
+  text-align: center;
+}
+
+.contact-page .wrap > footer {
+  text-align: center;
+}
+
+.contact-main {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-main .form-frame {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-main .form-frame p {
+  margin: 0 0 14px;
+}
+
+.contact-main .form-frame p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-main .contact-actions {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-main .contact-actions .btn {
+  width: auto;
+  min-width: 128px;
+}
+
+.contact-main .contact-actions .btn.btn-top {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+}
+
+.contact-main .contact-actions .btn.btn-top:hover {
+  opacity: .9;
+}
+
+
  
+
 
 
