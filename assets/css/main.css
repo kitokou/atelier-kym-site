@@ -1015,6 +1015,50 @@ border-color:#111;
   display: inline-block;
   margin-top: 10px;
 }
+
+.policy-page {
+  width: min(820px, 92vw);
+  margin: 0 auto 120px;
+  padding-top: 24px;
+}
+
+.policy-page h1 {
+  margin: 20px 0 36px;
+  line-height: 1.45;
+  letter-spacing: .06em;
+}
+
+.policy-page h2 {
+  margin: 40px 0 14px;
+  font-size: clamp(18px, 2.3vw, 21px);
+  line-height: 1.5;
+}
+
+.policy-page p {
+  margin: 0 0 18px;
+  line-height: 2;
+}
+
+.policy-page ul {
+  margin: 0 0 22px;
+  padding-left: 1.35em;
+}
+
+.policy-page li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 680px) {
+  .policy-page {
+    width: min(92vw, 620px);
+    margin-bottom: 92px;
+    padding-top: 18px;
+  }
+
+  .policy-page h1 {
+    margin: 16px 0 28px;
+  }
+}
 /* English series/mochite: tighten rhythm while keeping an elegant tone */
 body.mochite-page .hero {
   gap: 18px;
