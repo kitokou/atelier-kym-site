@@ -1,0 +1,1383 @@
+/*!
+ * Atelier KYM — Kintsugi Archive
+ * main.css (optimized + responsive)
+ *
+ * Scope:
+ * - Works/Archive pages using: .wrap, header, .hero, .block/.card, footer
+ * - Optional unified "work list" layout: .works .work .media .body
+ *
+ * Notes:
+ * - Removed duplicated <style> blocks and commented-out legacy hero full-screen CSS.
+ * - Fixed invalid CSS: <style> tags inside @media were removed.
+ * - Normalized image sizing: ONE rule controls hero images (no conflicting max-width/height).
+ */
+
+/* =========================
+   0) Tokens / Design System
+   ========================= */
+:root{
+  /* palette */
+  --bg: #F2EFEA;     
+  --paper: #ffffff;
+  --ink: #1f1f1f;
+  --muted: #231F20; 
+  --line: rgba(0,0,0,.08);
+
+  /* layout */
+  --max: 1080px;
+  --radius: 18px;
+
+  /* golden ratio rhythm */
+  --phi: 1.618;
+  --s0: 8px;
+  --s1: 13px;
+  --s2: 21px;
+  --s3: 34px;
+  --s4: 55px;
+
+  /* layout tuning */
+  --hero-gap: 20px;
+  --hero-cols: 1.05fr .95fr;
+  --hero-figure-shadow: 0 16px 40px rgba(0,0,0,.06);
+
+  /* Consistent media frame for galleries (黄金比 横長) */
+  --frame-ar: 1.618 / 1;               
+  --frame-w: clamp(320px, 44vw, 520px); 
+}
+
+/* =========================
+   1) Reset / Base
+   ========================= */
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg), var(--paper) 60%);
+  font-family: ui-serif, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  line-height: 1.7;
+}
+
+a{ color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover{ opacity: .85; }
+
+img{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================
+   2) Layout Containers
+   ========================= */
+.wrap{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--s3) var(--s2) calc(var(--s4) + var(--s2));
+}
+
+/* =========================
+   3) Header
+   ========================= */
+header{
+  padding: var(--s2) 0 var(--s1);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s3);
+}
+
+.brand{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+h1{
+  margin: 10px 0 6px;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.15;
+}
+
+h2{
+  font-size: 18px;
+  margin: 0 0 14px;
+  letter-spacing: .04em;
+}
+
+.sub{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.note{
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* =========================
+   4) Hero (image + copy)
+   ========================= */
+
+.hero{
+  display: grid;
+  grid-template-columns: var(--hero-cols);
+  gap: var(--hero-gap);
+  align-items: end;
+  margin: var(--s2) 0 var(--s3);
+  height: 100vh;
+  background-size: cover;
+  background-position: center 62%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero figure{
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--hero-figure-shadow);
+}
+.hero_top {
+  height: 100vh;
+  align-items: center;
+  background-image: url("../images/hero.jpeg");
+  background-size: cover;
+  background-position: center 62%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero_top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.28);
+}
+
+.hero_top-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  color: #f5f5f5;
+  text-align: center;
+}
+
+.hero h1 {
+  font-weight: 200;  
+  letter-spacing: 0.3em; 
+  opacity: 0.9; 
+}
+
+.hero p {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* ONE sizing rule for hero images (default respects original aspect) */
+.hero figure img{
+  width: 100%;
+  height: auto;
+}
+
+
+.hero--framed figure{
+  aspect-ratio: 3 / 4;
+}
+.hero--framed figure img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero .copy{ padding: 6px 2px 8px;
+}
+
+/* Philosophy */
+.philosophy {
+  background: #f4f4f4;
+  color: #111;
+  text-align: center;
+}
+
+.philosophy h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 36px;
+  text-transform: uppercase;
+}
+
+.philosophy p {
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 2.1;
+  font-size: 1rem;
+}
+.cta {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid #111;
+  color: #fff;
+  background: #111;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #111;
+}
+.catch{
+  margin: 0 0 14px;
+  font-size: 20px;
+  letter-spacing: .02em;
+}
+
+.lead{
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.meta{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.meta span{ white-space: nowrap; }
+
+/* =========================
+   5) Sections / Gallery Blocks
+   ========================= */
+section{ margin: var(--s4) 0; }
+
+.block{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.block.one{ grid-template-columns: 1fr; }
+
+.card{
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card img{ width: 100%; height: auto; }
+
+.works, .contact {
+  background: #fff;
+  color: #111;
+}
+
+.works h2, .contact h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.muted {
+  line-height: 1.68;
+}
+
+figcaption{
+  padding: 10px 12px 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+.quote{
+  background: rgba(255,255,255,.65);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* =========================
+   6) Optional: Unified “Work List” (完全統一枠)
+   ========================= */
+.works{
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.work{
+  display: grid;
+  grid-template-columns: var(--frame-w) 1fr;
+  gap: var(--s3);
+  align-items: start;
+  padding: var(--s3);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.media{
+  width: var(--frame-w);
+  aspect-ratio: var(--frame-ar);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #f3f1ec;
+}
+
+.media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.body{ padding-top: var(--s1); }
+
+.body .catch{
+  font-size: clamp(18px, 1.2vw, 22px);
+  letter-spacing: 0.02em;
+  margin: 0 0 var(--s1) 0;
+}
+
+.body .lead{
+  font-size: 15.5px;
+  line-height: 1.75;
+  margin: 0 0 var(--s2) 0;
+  opacity: 0.9;
+}
+
+.body .meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  font-size: 12.5px;
+  opacity: 0.75;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s2);
+}
+
+/* =========================
+   7) Footer
+   ========================= */
+footer{
+  margin-top: var(--s4);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   8) Responsive (Mobile / iPad / PC)
+   ========================= */
+@media (max-width: 860px){
+  .hero{
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  h1{ font-size: clamp(24px, 7vw, 30px); }
+  .block{ grid-template-columns: 1fr; }
+
+  .work{ grid-template-columns: 1fr; }
+  .media{ width: 100%; }
+}
+
+@media (min-width: 861px) and (max-width: 1180px){
+  .wrap{ padding-left: var(--s2); padding-right: var(--s2); }
+  .hero{ align-items: center; }
+  .meta span{ white-space: normal; }
+}
+
+@media (min-width: 1280px){
+  .wrap{ padding-left: var(--s3); padding-right: var(--s3); }
+}
+
+/* =========================
+   Before / Archive Record
+   ========================= */
+
+.before-section{
+  max-width: var(--container, 1120px);
+  margin: 12px auto 56px;
+  padding: 0 12px;
+}
+
+.before-box{
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+  padding: 12px 18px;
+}
+
+.before-box > summary{
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  letter-spacing: .04em;
+  opacity: .85;
+}
+.before-box > summary::-webkit-details-marker{ display:none; }
+
+.before-inner img{
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display:block;
+  margin-top: 12px;
+}
+
+.before-note{
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: .75;
+}
+
+/* .before-section{
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.before-box{
+  max-width: 720px;
+}
+
+.before-box summary{
+  cursor: pointer;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: var(--muted);
+  list-style: none;
+}
+
+.before-box summary::-webkit-details-marker{
+  display: none;
+}
+
+.before-box summary::after{
+  content: " +";
+  font-size: 13px;
+}
+
+.before-box[open] summary::after{
+  content: " -";
+}
+
+.before-inner{
+  margin-top: var(--s2);
+  animation: fadeIn .5s ease;
+}
+
+.before-inner img{
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.before-note{
+  margin-top: var(--s1);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+*/
+
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(6px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* =========================================================
+   Fix: 右側テキスト背景の“フェード差”をなくして統一
+   （bodyの縦グラデーションの影響を受けないように、copy側に面を持たせる）
+   ========================================================= */
+
+.hero .copy{
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius, 24px);
+  padding: var(--s3, 24px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+  backdrop-filter: blur(2px);
+}
+
+/* テキストの読みやすさ微調整（必要なら） */
+.hero .lead{ color: rgba(0,0,0,.62); }
+.hero .meta{ color: rgba(0,0,0,.55); }
+
+
+/* =========================================================
+   Before（時間の痕跡を見る）: details を安定して見せる
+   ========================================================= */
+
+.before-box{
+  margin-top: var(--s3, 24px);
+  border-radius: var(--radius, 24px);
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.60);
+  overflow: hidden;
+}
+
+.before-box > summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 14px;
+  letter-spacing: .06em;
+  color: rgba(0,0,0,.62);
+}
+
+.before-box > summary::-webkit-details-marker{ display:none; }
+
+.before-box > summary::after{
+  content: "+";
+  float: right;
+  color: rgba(0,0,0,.45);
+}
+
+.before-box[open] > summary::after{ content: "-"; }
+
+.before-inner{
+  padding: 16px 18px 20px;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+
+.before-inner img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.before-note{
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(0,0,0,.58);
+}
+/* =========================================================
+   Responsive add-on (Mobile + iPad)
+   末尾に追記してください
+   ========================================================= */
+
+/* 1) Base: images & text safety */
+img{
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.inner{
+  width: min(1000px, 92vw);
+  margin: 0 auto;
+}
+
+/* 2) Hero top (cover + overlay + text) */
+.hero_top{
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* hero_top の中で <img> を使っている場合の “背景化” */
+.hero_top > img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+/* オーバーレイ */
+.hero_top::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.32);
+  pointer-events:none;
+}
+
+/* 文字レイヤー */
+.hero_top-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding: 24px;
+  color:#fff;
+  z-index:2;
+}
+
+.hero_top-text h1{
+  letter-spacing: .28em;
+  font-weight: 300;
+  margin: 0;
+}
+
+.hero_top-text p{
+  margin-top: 18px;
+  opacity: .85;
+}
+
+/* 言語スイッチ */
+.lang-switch{
+  position:absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+}
+.lang-switch a{
+  text-decoration:none;
+  color:#fff;
+  letter-spacing:.18em;
+  font-size: 12px;
+  opacity:.85;
+}
+.lang-switch a:hover{ opacity:1; }
+
+/* 3) Sections spacing */
+section{
+  padding: 120px 0;
+}
+
+.philosophy{
+  text-align: center;
+}
+.philosophy h2,
+.works h2,
+.contact h2{
+  letter-spacing: .28em;
+}
+
+/* Buttons */
+.cta{
+  display:flex;
+  gap: 14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration:none;
+  letter-spacing:.08em;
+}
+
+/* Archive cards (if you adopted archive layout) */
+.archive-inner{
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 80px 60px;
+}
+.archive-image{
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* =========================================================
+   iPad / Tablet (601px - 1024px)
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1024px){
+
+  section{ padding: 110px 0; }
+
+  .hero_top-text h1{
+    font-size: clamp(2.0rem, 4.5vw, 3.0rem);
+  }
+  .hero_top-text p{
+    font-size: 0.95rem;
+  }
+
+  /* innerを少し広めに */
+  .inner{
+    width: min(980px, 90vw);
+  }
+
+  /* Archive grid: 2列を狙う */
+  .archive-inner{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 40px;
+  }
+
+  /* CTAボタンは2つ並びやすく */
+  .btn{
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   Mobile (<= 600px)
+   ========================================================= */
+@media (max-width: 600px){
+
+  /* Hero */
+  .hero_top{
+    min-height: 92vh; /* iPhoneのアドレスバー揺れ対策 */
+  }
+  .hero_top-text{
+    padding: 18px;
+  }
+  .hero_top-text h1{
+    font-size: 1.9rem;
+    letter-spacing: .22em;
+  }
+  .hero_top-text p{
+    font-size: 0.92rem;
+    margin-top: 14px;
+  }
+
+  /* Sections */
+  section{
+    padding: 84px 0;
+  }
+
+  .philosophy h2,
+  .works h2,
+  .contact h2{
+    font-size: 1.0rem;
+    letter-spacing: .22em;
+  }
+
+  .philosophy p,
+  .muted{
+    font-size: 0.95rem;
+    line-height: 2.0;
+  }
+
+  /* CTA: 縦積みでもきれいに */
+  .cta{
+    gap: 12px;
+  }
+  .btn{
+    width: min(360px, 86vw);
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+
+  /* Archive grid: 1列 */
+  .archive-inner{
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .archive-meta h3{
+    font-size: 0.95rem;
+    letter-spacing: .18em;
+  }
+  .archive-meta p{
+    font-size: 0.85rem;
+  }
+
+  /* 言語スイッチは押しやすく */
+  .lang-switch{
+    top: 14px;
+    right: 14px;
+  }
+  .lang-switch a{
+    font-size: 12px;
+  }
+}
+
+  /* =========================================
+   Page header (Archive / Series etc.)
+   ========================================= */
+.page-head{
+  padding: 80px 0 40px;
+  background: #f6f5f3;
+  color: #111;
+  position: relative;
+}
+
+.page-title{
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  letter-spacing: .28em;
+  font-size: 2rem;
+  margin: 0 0 14px;
+}
+
+.page-sub{
+  margin: 0;
+  color: rgba(0,0,0,.55);
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+@charset "utf-8";
+/* CSS Document */ :root {
+  --ink: #1a1a1a;
+  --muted: #231F20; /* 蝋色 */
+  --line: rgba(0, 0, 0, .10);
+}
+* {
+  box-sizing: border-box
+}
+body {
+  margin: 0;
+  font-family: ui-serif, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg), #ffffff 60%);/* dark background */
+  body.dark .lang-switch .lang{
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.6);
+  background:rgba(0,0,0,0.25);
+}
+
+body.dark .lang-switch .lang:hover{
+background:#fff;
+color:#000;
+border-color:#fff;
+}
+}
+a {
+  color: inherit
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 15px 18px 30px;
+}
+header {
+  padding: 18px 0 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.brand {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+  font-size: 12px;
+  color: var(--muted);
+}
+h1 {
+  margin: 10px 0 6px;
+  font-size: 34px;
+  line-height: 1.15;
+}
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px
+}
+
+.about-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 140px 20px 180px;
+  text-align: center;
+  line-height: 2.1;
+}
+.about-page p:first-of-type {
+  font-size: 1.18rem;
+  letter-spacing: .02em;
+  margin: 28px 0;
+}
+.about-page h1 {
+  font-size: 2rem;
+  line-height: 1.8;
+  margin-bottom: 80px;
+}
+/* light background */
+
+.about-page .lang-switch .lang{
+color:#222;
+border:1px solid rgba(0,0,0,0.35);
+background:rgba(255,255,255,0.8);
+}
+
+.about-page .lang-switch .lang:hover{
+background:#111;
+color:#fff;
+border-color:#111;
+}
+.about-page p {
+  line-height: 2.1;
+  margin: 40px 0;
+}
+
+.about-page p:nth-of-type(2) {
+  margin: 60px 0;
+}
+
+.about-signature {
+  margin-top: 100px;
+  opacity: 0.6;
+  letter-spacing: 0.08em;
+}
+.sub {
+  font-size: 0.85em;
+  display: inline-block;
+  margin-top: 10px;
+}
+.hero_top {
+  height: 100vh;
+  position: relative;
+  background-image: url("../images/kintsugi-teacup-after-atelier-kym.jpg");
+  background-size: cover;
+  background-position: center 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+.hero_top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+.hero_top-text {
+  position: relative;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  color: #f5f5f5;
+  text-align: center;
+}
+.hero_top h1 {
+  font-size: 3rem;
+  letter-spacing: 0.3em;
+  font-weight: 300;
+  opacity: 0.9;
+}
+.hero_top p {
+  margin-top: 2rem;
+ font-size: 0.9rem;
+  opacity: 0.7;
+}
+	.lang-switch {
+	  position: absolute;
+	  top: 30px;
+	  right: 40px;
+	  z-index: 3;
+	}
+	.lang-switch a {
+	  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+.lang-switch a:hover {
+  opacity: 1;
+}			
+.alang-switch {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  z-index: 3;
+}
+.alang-switch a {
+  color:#1111117;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+.alang-switch a:hover {
+  opacity: 1;
+}
+.philosophy {
+  background: #f4f4f4;
+  color: #111;
+  padding: 180px 20px;
+  text-align: center;
+}
+.philosophy h2 {
+  font-size: 1.2rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 40px;
+}
+.philosophy p {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 2;
+  font-size: 1rem;
+}
+/* 背景画像が下まで出てしまう場合の保険 */
+.hero_top-bg, .hero_top::before {
+  background-position: center 62%;
+}
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 22px;
+  align-items: end;
+  margin: 26px 0 36px;
+}
+.hero figure {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .06);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero .copy {
+  padding: 6px 2px 8px;
+}
+.catch {
+  margin: 0 0 14px;
+  font-size: 20px;
+  letter-spacing: .02em;
+}
+.lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.meta {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.meta span {
+  white-space: nowrap
+}
+/* 共通レイアウト */
+.inner {
+  width: min(1000px, 92vw);
+  margin: 0 auto;
+}
+/* Sections */
+section {
+  margin: 46px 0;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+  letter-spacing: .04em;
+}
+.note {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+/* Philosophy */
+.philosophy {
+  background: #f4f4f4;
+  color: #111;
+  text-align: center;
+}
+.philosophy h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 36px;
+  text-transform: uppercase;
+}
+.philosophy p {
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 2.1;
+  font-size: 1rem;
+}
+.cta {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid #111;
+  color: #fff;
+  background: #111;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+.btn.ghost {
+  background: transparent;
+  color: #111;
+}
+/* 下のセクション（仮） */
+.works, .Series, .contact {
+  background: #fff;
+  color: #111;
+}
+.works h2, .Series h2, .contact h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+/* Gallery blocks: not a tile grid */
+.block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.block.one {
+  grid-template-columns: 1fr;
+}
+.card {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+/* =========================================================
+   Responsive add-on (Mobile + iPad)
+   末尾に追記してください
+   ========================================================= */
+/* 1) Base: images & text safety */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.inner {
+  width: min(1000px, 92vw);
+  margin: 0 auto;
+}
+/* 2) Hero top (cover + overlay + text) */
+.hero_top {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+/* hero_top の中で <img> を使っている場合の “背景化” */
+.hero_top > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+/* オーバーレイ（文字が読みやすいように） */
+.hero_top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .32);
+  pointer-events: none;
+}
+/* 文字レイヤー */
+.hero_top-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+  z-index: 2;
+}
+.hero_top-text h1 {
+  letter-spacing: .28em;
+  font-weight: 300;
+  margin: 0;
+}
+.hero_top-text p {
+  margin-top: 18px;
+  opacity: .85;
+}
+/* 言語スイッチ */
+/*.lang-switch {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+}*/
+.lang-switch a {
+  text-decoration: none;
+  color: #fff;
+  letter-spacing: .18em;
+  font-size: 12px;
+  opacity: .85;
+}
+.lang-switch a:hover {
+  opacity: 1;
+}
+/* 3) Sections spacing */
+section {
+  padding: 72px 0;
+}
+.philosophy {
+  text-align: center;
+}
+.philosophy h2, .works h2, .contact h2 {
+  letter-spacing: .28em;
+}
+/* Buttons */
+.cta {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: .08em;
+}
+/* Archive cards (if you adopted archive layout) */
+.archive-inner {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 80px 60px;
+}
+.archive-image {
+  border-radius: 20px;
+  overflow: hidden;
+}
+/* =========================================================
+   iPad / Tablet (601px - 1024px)
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1024px) {
+  section {
+    padding: 110px 0;
+  }
+  .hero_top-text h1 {
+    font-size: clamp(2.0rem, 4.5vw, 3.0rem);
+  }
+  .hero_top-text p {
+    font-size: 0.95rem;
+  }
+  /* innerを少し広めに */
+  .inner {
+    width: min(980px, 90vw);
+  }
+  /* Archive grid: 2列を狙う */
+  .archive-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 40px;
+  }
+  /* CTAボタンは2つ並びやすく */
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+}
+/* =========================================================
+   Mobile (<= 600px)
+   ========================================================= */
+@media (max-width: 600px) {
+  /* Hero */
+  .hero_top {
+    min-height: 92vh; /* iPhoneのアドレスバー揺れ対策 */
+  }
+  .hero_top-text {
+    padding: 18px;
+  }
+  .hero_top-text h1 {
+    font-size: 1.9rem;
+    letter-spacing: .22em;
+  }
+  .hero_top-text p {
+    font-size: 0.92rem;
+    margin-top: 14px;
+  }
+  /* Sections */
+  section {
+    padding: 84px 0;
+  }
+  .philosophy h2, .works h2, .contact h2 {
+    font-size: 1.0rem;
+    letter-spacing: .22em;
+  }
+  .philosophy p, .muted {
+    font-size: 0.95rem;
+    line-height: 2.0;
+  }
+  /* CTA: 縦積みでもきれいに */
+  .cta {
+    gap: 12px;
+  }
+  .btn {
+    width: min(360px, 86vw);
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  /* Archive grid: 1列 */
+  .archive-inner {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .archive-meta h3 {
+    font-size: 0.95rem;
+    letter-spacing: .18em;
+  }
+  .archive-meta p {
+    font-size: 0.85rem;
+  }
+  
+}
+
+ 
+
+
