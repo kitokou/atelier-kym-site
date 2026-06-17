@@ -537,8 +537,12 @@ body.archive-page .hero .catch a {
 
 .before-inner img{
   width: 100%;
+  max-width: 360px;
   height: auto;
+  max-height: 68vh;
+  object-fit: contain;
   display: block;
+  margin: 0 auto;
   border-radius: 16px;
 }
 
@@ -1121,6 +1125,184 @@ body.mochite-page .before-section {
 .contact-main .contact-actions .btn.btn-top:hover {
   opacity: .9;
 }
+
+/* =========================================================
+   Kintsugi page — 漆と金継ぎの歴史 タイムライン
+   ========================================================= */
+.kintugi-page .kh-section{ margin: var(--s3,34px) 0 var(--s4,55px); }
+.kintugi-page .kh-h{
+  font-size: clamp(20px,2.4vw,26px);
+  letter-spacing: .04em;
+  margin: 0 0 4px;
+  border-bottom: 2px solid #C49A3D;
+  padding-bottom: 10px;
+}
+.kintugi-page .kh-sub{ color: var(--muted); font-size: 14px; margin: 14px 0 6px; }
+.kintugi-page .kh-intro{
+  color: rgba(0,0,0,.66);
+  font-size: 15px;
+  line-height: 1.95;
+  margin: 0 0 28px;
+}
+
+.kintugi-page .kh-timeline{
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 30px;
+  position: relative;
+}
+.kintugi-page .kh-timeline::before{
+  content: "";
+  position: absolute;
+  left: 6px; top: 10px; bottom: 10px;
+  width: 2px;
+  background: #C49A3D;
+  opacity: .5;
+}
+
+.kintugi-page .kh-item{
+  position: relative;
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.6);
+  border: 1px solid rgba(0,0,0,.06);
+}
+.kintugi-page .kh-item::before{
+  content: "";
+  position: absolute;
+  left: -30px; top: 22px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: #C49A3D;
+  box-shadow: 0 0 0 4px #F4F1EC;
+}
+
+.kintugi-page .kh-head{
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.kintugi-page .kh-era{ font-size: 18px; font-weight: 600; letter-spacing: .03em; }
+.kintugi-page .kh-period{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.kintugi-page .kh-star{ color: #B8862E; font-size: 13px; letter-spacing: .04em; }
+.kintugi-page .kh-desc{ margin: 0; padding-left: 1.1em; }
+.kintugi-page .kh-desc li{
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: rgba(0,0,0,.7);
+  margin: 2px 0;
+}
+
+/* per-era soft tints（教材の色分けを淡く踏襲） */
+.kintugi-page .kh-c1{ background: rgba(201,120,98,.07); }
+.kintugi-page .kh-c2{ background: rgba(214,160,70,.08); }
+.kintugi-page .kh-c3{ background: rgba(122,168,110,.08); }
+.kintugi-page .kh-c4{ background: rgba(90,170,160,.08); }
+.kintugi-page .kh-c5{ background: rgba(150,120,190,.09); }
+.kintugi-page .kh-c6{ background: rgba(200,120,160,.08); }
+.kintugi-page .kh-c7{ background: rgba(110,140,200,.08); }
+.kintugi-page .kh-c8{ background: rgba(120,120,120,.06); }
+
+.kintugi-page .kh-streams{
+  margin-top: 30px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #FBFAF8;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.kintugi-page .kh-streams h3{ margin: 0 0 10px; font-size: 16px; letter-spacing: .04em; }
+.kintugi-page .kh-streams ol{ margin: 0; padding-left: 1.3em; }
+.kintugi-page .kh-streams li{
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: rgba(0,0,0,.72);
+  margin: 4px 0;
+}
+
+@media (max-width: 600px){
+  .kintugi-page .kh-item{ padding: 14px 16px; }
+  .kintugi-page .kh-timeline{ padding-left: 26px; }
+  .kintugi-page .kh-item::before{ left: -26px; }
+}
+
+/* --- Kintsugi page: 目次・技法・号数・用語 --- */
+.kintugi-page .kh-toc{
+  display: flex; flex-wrap: wrap; gap: 8px 12px;
+  list-style: none; padding: 0; margin: 4px 0 26px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+.kintugi-page .kh-toc a{
+  color: #8a6a2e; text-decoration: none;
+  border: 1px solid rgba(196,154,61,.45); border-radius: 999px; padding: 4px 12px;
+}
+.kintugi-page .kh-toc a:hover{ background: rgba(196,154,61,.1); }
+.kintugi-page .kh-subh{ font-size: 15px; margin: 24px 0 4px; letter-spacing: .03em; }
+
+.kintugi-page .kh-legend{
+  display: flex; flex-wrap: wrap; gap: 8px 16px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px; color: #5a5249; margin: 10px 0 18px;
+}
+.kintugi-page .kh-legend span{ display: inline-flex; align-items: center; gap: 6px; }
+.kintugi-page .kh-sw{ width: 13px; height: 13px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.1); }
+.kintugi-page .kh-sw-gold{ background: #C9A227; }
+.kintugi-page .kh-sw-mon{ background: #7a5a3a; }
+.kintugi-page .kh-sw-clear{ background: #cdbfa8; }
+.kintugi-page .kh-sw-base{ background: #4a4540; }
+
+.kintugi-page .kh-tech-grid{ display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.kintugi-page .kh-tech{
+  background: rgba(255,255,255,.6); border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px; padding: 14px 14px 16px;
+}
+.kintugi-page .kh-tech h4{ margin: 0; font-size: 15px; letter-spacing: .03em; }
+.kintugi-page .kh-tech .kh-yomi{ font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11.5px; color: #8a7f70; font-weight: 400; }
+.kintugi-page .kh-tech svg{ width: 100%; height: auto; display: block; margin: 10px 0 2px; }
+.kintugi-page .kh-tech p{ font-size: 13px; line-height: 1.7; color: rgba(0,0,0,.7); margin: 6px 0 0; }
+
+.kintugi-page .kh-callout{
+  margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid #C49A3D; background: rgba(196,154,61,.07);
+  border-radius: 0 10px 10px 0; font-size: 13.5px; line-height: 1.85; color: rgba(0,0,0,.72);
+}
+.kintugi-page .kh-mini{ margin: 12px 0; padding-left: 1.1em; }
+.kintugi-page .kh-mini li{ font-size: 14px; line-height: 1.8; color: rgba(0,0,0,.72); margin: 3px 0; }
+.kintugi-page .kh-defs{ margin: 12px 0; padding: 0; list-style: none; }
+.kintugi-page .kh-defs li{ font-size: 14px; line-height: 1.8; color: rgba(0,0,0,.72); margin: 6px 0; }
+.kintugi-page .kh-defs b, .kintugi-page .kh-mini b{ color: #1f1f1f; }
+
+.kintugi-page .kh-scroll{ overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; }
+.kintugi-page .kh-table{ width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+.kintugi-page .kh-table thead th{
+  background: #6b5a2e; color: #fff; text-align: left; padding: 8px 10px;
+  font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; letter-spacing: .03em; white-space: nowrap;
+}
+.kintugi-page .kh-table td{ padding: 7px 10px; border-bottom: 1px solid rgba(0,0,0,.08); vertical-align: top; line-height: 1.6; }
+.kintugi-page .kh-table tbody tr:nth-child(odd){ background: rgba(0,0,0,.02); }
+.kintugi-page .kh-table tr.kh-hl{ background: rgba(196,154,61,.16); }
+.kintugi-page .kh-table tr.kh-hl td{ font-weight: 600; }
+.kintugi-page .kh-note{ margin-top: 22px; font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+@media (max-width: 760px){
+  .kintugi-page .kh-tech-grid{ grid-template-columns: 1fr; }
+}
+
+/* --- Kintsugi page: 出典・注記 --- */
+.kintugi-page .kh-ref{ font-size: .78em; color: #8a6a2e; text-decoration: none; vertical-align: super; }
+.kintugi-page .kh-ref:hover{ text-decoration: underline; }
+.kintugi-page .kh-caveat{ font-size: 12.5px; color: var(--muted); }
+.kintugi-page .kh-refs{ margin-top: 10px; }
+.kintugi-page .kh-reflist{ margin: 8px 0; padding-left: 1.4em; }
+.kintugi-page .kh-reflist li{ font-size: 13px; line-height: 1.85; color: rgba(0,0,0,.72); margin: 5px 0; }
+.kintugi-page .kh-reflist a{ color: #8a6a2e; }
 
 
  
