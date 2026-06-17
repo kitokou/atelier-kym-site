@@ -156,8 +156,8 @@ h2{
   box-shadow: var(--hero-figure-shadow);
 }
 .hero_top {
-  height: 100vh;
-  min-height: 100vh;
+  height: 70vh;
+  min-height: 70vh;
   align-items: center;
   background-image: url("../images/hero.jpeg");
   background-size: cover;
@@ -801,7 +801,8 @@ body.archive-page .hero .catch a {
 
   /* Hero */
   body.home-page .hero_top{
-    min-height: 92vh; /* iPhoneのアドレスバー揺れ対策 */
+    height: 58vh;
+    min-height: 58vh; /* 縮小したヒーロー（スマホ） */
   }
   body.home-page .hero_top-text{
     padding: 18px;
