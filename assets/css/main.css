@@ -156,10 +156,10 @@ h2{
   box-shadow: var(--hero-figure-shadow);
 }
 .hero_top {
-  height: 58vh;
-  min-height: 58vh;
+  height: 68vh;
+  min-height: 68vh;
   align-items: center;
-  background-color: #0e0d0c;
+  background-color: #15110d;
   background-image: none;
   position: relative;
   overflow: hidden;
@@ -804,8 +804,8 @@ body.archive-page .hero .catch a {
 
   /* Hero */
   body.home-page .hero_top{
-    height: 50vh;
-    min-height: 50vh; /* 縮小したヒーロー（スマホ） */
+    height: 58vh;
+    min-height: 58vh; /* 縮小したヒーロー（スマホ） */
   }
   body.home-page .hero_top-text{
     padding: 18px;
