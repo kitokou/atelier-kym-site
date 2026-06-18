@@ -609,8 +609,10 @@ body.archive-page .hero .catch a {
 .hero-nav{
   position: absolute;
   top: 18px;
-  left: 24px;
-  right: 24px;
+  left: 0;
+  right: 0;
+  width: min(1100px, 92vw);
+  margin-inline: auto;
   z-index: 4;
   display: flex;
   align-items: center;
